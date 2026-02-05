@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalMetrics - Smart Health Calculator</title>
+    <meta name="description"
+        content="Calculate your daily calorie needs, BMR, BMI, and macronutrients with VitalMetrics. No signup required.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-background"></div>
+
+    <main class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h1>VitalMetrics</h1>
+            </div>
+            <p class="subtitle">Optimize your health with precision nutrition planning.</p>
+        </header>
+
+        <div class="content-grid">
+            <!-- Input Section -->
+            <section class="card input-card">
+                <div class="card-header">
+                    <h2><i class="fa-regular fa-pen-to-square"></i> Your Details</h2>
+                </div>
+
+                <form id="calc-form">
+                    <!-- Units Toggle -->
+                    <div class="form-group toggle-group">
+                        <label>Units</label>
+                        <div class="toggle-container">
+                            <input type="radio" name="units" id="metric" value="metric" checked>
+                            <label for="metric" class="toggle-btn">Metric (kg/cm)</label>
+
+                            <input type="radio" name="units" id="imperial" value="imperial">
+                            <label for="imperial" class="toggle-btn">Imperial (lbs/ft)</label>
+                        </div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="gender" value="male" checked>
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-person"></i> Male
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="gender" value="female">
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-person-dress"></i> Female
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Measurements -->
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" min="15" max="100" placeholder="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight <span id="weight-unit">(kg)</span></label>
+                            <input type="number" id="weight" min="1" step="0.1" placeholder="70" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="height-group">
+                        <label>Height <span id="height-unit">(cm)</span></label>
+                        <div class="height-inputs">
+                            <input type="number" id="height" min="1" placeholder="175" class="full-width" required>
+                            <!-- Hidden inputs for feet/inches handling via JS -->
+                            <input type="number" id="feet" placeholder="Ft" class="imperial-input hidden" min="1">
+                            <input type="number" id="inches" placeholder="In" class="imperial-input hidden" min="0"
+                                max="11">
+                        </div>
+                    </div>
+
+                    <!-- Activity Level -->
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <div class="select-wrapper">
+                            <select id="activity" required>
+                                <option value="1.2">Sedentary (Office job, little exercise)</option>
+                                <option value="1.375">Lightly Active (1-3 days/week)</option>
+                                <option value="1.55">Moderately Active (3-5 days/week)</option>
+                                <option value="1.725">Very Active (6-7 days/week)</option>
+                                <option value="1.9">Super Active (Physical job + training)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <!-- Goal -->
+                    <div class="form-group">
+                        <label>Goal</label>
+                        <div class="radio-group goal-group">
+                            <label class="radio-card">
+                                <input type="radio" name="goal" value="lose">
+                                <span>Lose Fat</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="goal" value="maintain" checked>
+                                <span>Maintain</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="goal" value="gain">
+                                <span>Build Muscle</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cta-button">
+                        <i class="fa-solid fa-calculator"></i> Calculate Results
+                    </button>
+                    <p id="error-message" class="error-msg"></p>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="card results-card hidden" id="results-section">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-chart-pie"></i> Your Results</h2>
+                </div>
+
+                <div class="results-content">
+                    <div class="main-stat">
+                        <span class="stat-label">Daily Calories</span>
+                        <div class="stat-value" id="tdee-result">2,500</div>
+                        <span class="stat-unit">kcal / day</span>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="mini-stat">
+                            <span class="label">BMI</span>
+                            <span class="value" id="bmi-result">22.5</span>
+                            <span class="tag" id="bmi-tag">Normal</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="label">BMR</span>
+                            <span class="value" id="bmr-result">1,800</span>
+                            <span class="sub">kcal</span>
+                        </div>
+                    </div>
+
+                    <div class="macros-container">
+                        <h3>Recommended Macros</h3>
+                        <div class="macro-bars">
+                            <div class="macro-item">
+                                <div class="macro-header">
+                                    <span>Protein</span>
+                                    <span id="protein-val">150g</span>
+                                </div>
+                                <div class="progress-bg">
+                                    <div class="progress-fill protein" style="width: 30%"></div>
+                                </div>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-header">
+                                    <span>Fats</span>
+                                    <span id="fats-val">70g</span>
+                                </div>
+                                <div class="progress-bg">
+                                    <div class="progress-fill fats" style="width: 25%"></div>
+                                </div>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-header">
+                                    <span>Carbs</span>
+                                    <span id="carbs-val">250g</span>
+                                </div>
+                                <div class="progress-bg">
+                                    <div class="progress-fill carbs" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Water Section -->
+                    <div class="water-container">
+                        <h3><i class="fa-solid fa-glass-water"></i> Daily Water Intake</h3>
+                        <div class="water-result">
+                            <span id="water-val">2.5</span>
+                            <span class="unit">Liters</span>
+                        </div>
+                        <p class="water-tip">Stay hydrated to boost metabolism.</p>
+                    </div>
+
+                    <!-- Food Suggestions -->
+                    <div class="food-container">
+                        <h3><i class="fa-solid fa-bowl-food"></i> Food Suggestions for Your Goal</h3>
+                        <div id="food-list" class="food-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="actions-container">
+                        <button id="download-btn" class="secondary-button">
+                            <i class="fa-solid fa-file-pdf"></i> Save as PDF
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

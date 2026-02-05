@@ -1,0 +1,658 @@
+:root {
+    --primary: #10B981;
+    --primary-hover: #059669;
+    --bg-dark: #0F172A;
+    --surface: #1E293B;
+    --surface-light: #334155;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border: #334155;
+
+    --protein: #38BDF8;
+    --fats: #FACC15;
+    --carbs: #FB7185;
+    --water: #60A5FA;
+
+    --font-main: 'Outfit', sans-serif;
+    --radius: 12px;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Animation */
+.app-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.15) 0%, transparent 40%);
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+.logo h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--text-main);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Layout */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+    }
+}
+
+/* Cards */
+.card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.card-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Toggle & Radios */
+.toggle-container {
+    background: var(--bg-dark);
+    padding: 4px;
+    border-radius: 8px;
+    display: inline-flex;
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+.toggle-container input {
+    display: none;
+}
+
+.toggle-btn {
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: all 0.3s;
+    margin: 0;
+}
+
+input:checked+.toggle-btn {
+    background: var(--surface-light);
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* Radio Group */
+.radio-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.goal-group {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.radio-card {
+    cursor: pointer;
+    position: relative;
+}
+
+.radio-card input {
+    display: none;
+}
+
+.radio-content,
+.radio-card span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.radio-card input:checked+span,
+.radio-card input:checked+.radio-content {
+    border-color: var(--primary);
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--primary);
+}
+
+/* Custom Select */
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper i {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+select {
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Button */
+.cta-button {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+}
+
+.cta-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+}
+
+.cta-button:active {
+    transform: translateY(0);
+}
+
+/* Results Section */
+.hidden {
+    display: none;
+}
+
+.results-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-value {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.stat-unit {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.mini-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.mini-stat .label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.mini-stat .value {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--surface-light);
+    color: var(--text-main);
+}
+
+/* Macros */
+.macros-container h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    color: var(--text-main);
+}
+
+.macro-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.macro-item {
+    width: 100%;
+}
+
+.macro-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+.progress-bg {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-light);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1s ease-out;
+}
+
+.progress-fill.protein {
+    background: var(--protein);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+.progress-fill.fats {
+    background: var(--fats);
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+}
+
+.progress-fill.carbs {
+    background: var(--carbs);
+    box-shadow: 0 0 10px rgba(251, 113, 133, 0.4);
+}
+
+/* Water Section */
+.water-container {
+    background: rgba(96, 165, 250, 0.1);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.water-container h3 {
+    font-size: 1rem;
+    color: var(--water);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.water-result {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.water-result .unit {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.water-tip {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+/* Food Suggestions */
+.food-container h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    color: var(--text-main);
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+}
+
+.food-item {
+    background: var(--surface);
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s;
+}
+
+.food-item:hover {
+    transform: translateY(-2px);
+    background: var(--surface-light);
+}
+
+.food-item .food-icon {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+}
+
+.food-item span {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    text-align: center;
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    text-align: center;
+    min-height: 1.2em;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.results-card:not(.hidden) {
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Utilities for Imperial Inputs */
+.height-inputs {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Actions */
+.actions-container {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+}
+
+.secondary-button:hover {
+    border-color: var(--text-main);
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Print Styles for PDF */
+@media print {
+    body {
+        background: white;
+        color: black;
+        display: block;
+        padding: 0;
+    }
+
+    /* Hide everything first */
+    .app-background,
+    .header,
+    .input-card,
+    .actions-container {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+    }
+
+    .content-grid {
+        display: block;
+    }
+
+    /* Style the results card for paper */
+    .results-card {
+        display: block !important;
+        position: relative;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        background: white !important;
+        color: black !important;
+        padding: 0;
+        animation: none !important;
+    }
+
+    /* Force text colors for print */
+    .stat-value,
+    .card-header h2,
+    h3,
+    h2 {
+        color: black !important;
+        text-shadow: none !important;
+    }
+
+    .stat-value {
+        font-size: 4rem;
+        color: #10B981 !important;
+        /* Keep green for impact if color print */
+    }
+
+    .stat-label {
+        color: #666 !important;
+    }
+
+    /* Fix grids */
+    .stats-grid {
+        background: #f3f4f6 !important;
+        /* Light gray for print */
+        border: 1px solid #ddd;
+    }
+
+    .mini-stat .label {
+        color: #555 !important;
+    }
+
+    .progress-bg {
+        background: #e5e7eb !important;
+        border: 1px solid #ddd;
+    }
+
+    /* Water Section */
+    .water-container {
+        border: 1px solid #93C5FD !important;
+        background: #EFF6FF !important;
+        color: black !important;
+    }
+
+    .water-result {
+        color: #2563EB !important;
+    }
+
+    /* Food */
+    .food-item {
+        background: #f8fafc !important;
+        border: 1px solid #ddd;
+        color: black;
+        break-inside: avoid;
+    }
+
+    .food-item span {
+        color: black !important;
+    }
+}
